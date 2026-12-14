@@ -72,7 +72,7 @@ actual fun AdaptiveTimePicker(
     }
 
     LaunchedEffect(colors, containerColorAtElevation) {
-        datePicker.applyTheme(dark = !isDark(colors.timeSelectorUnselectedContentColor))
+        datePicker.applyTheme(dark = !isDark(colors.timeSelectorContentColor))
         datePicker.tintColor = colors.timeSelectorSelectedContainerColor.toUIColor()
         datePicker.backgroundColor = containerColorAtElevation.toUIColor()
     }

@@ -20,7 +20,7 @@
 | 1.9.20         | 1.5.10          | 0.2.0        |
 | 1.9.0          | 1.5.0           | 0.1.1        |
 
-> **Android:** Calf 0.14.0+ is built on Compose Multiplatform 1.12, whose Android artifacts require `compileSdk = 37` (Android Gradle Plugin 9.4 is the first release that supports it). Calf's Android `minSdk` stays 23.
+> **Android:** Calf 1.0.0+ is built on Compose Multiplatform 1.13, which raises Android to `minSdk = 24` and needs `compileSdk` 37.1 (`compileSdk { version = release(37) { minorApiLevel = 1 } }`). Calf 0.14.x is built on Compose Multiplatform 1.12: `compileSdk = 37`, `minSdk = 23`.
 
 Add the following dependencies to your module `build.gradle.kts` file:
 

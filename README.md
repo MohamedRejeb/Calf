@@ -4,8 +4,8 @@
 
 Write your UI once in Compose Multiplatform. Calf gives it the native look and feel on every platform: Material 3 on Android, Desktop and Web, Cupertino and Liquid Glass on iOS, real UIKit navigation, and the system APIs an app needs (file picker, camera, share sheet, permissions, WebView).
 
-[![Kotlin](https://img.shields.io/badge/kotlin-2.4.21-blue.svg?logo=kotlin)](http://kotlinlang.org)
-[![Compose](https://img.shields.io/badge/compose-1.12.1-blue.svg?logo=jetpackcompose)](https://www.jetbrains.com/lp/compose-multiplatform)
+[![Kotlin](https://img.shields.io/badge/kotlin-2.5.0-blue.svg?logo=kotlin)](http://kotlinlang.org)
+[![Compose](https://img.shields.io/badge/compose-1.13.0-blue.svg?logo=jetpackcompose)](https://www.jetbrains.com/lp/compose-multiplatform)
 [![MohamedRejeb](https://raw.githubusercontent.com/MohamedRejeb/MohamedRejeb/main/badges/mohamedrejeb.svg)](https://github.com/MohamedRejeb)
 [![Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-green.svg)](https://opensource.org/licenses/Apache-2.0)
 [![Maven Central](https://img.shields.io/maven-central/v/com.mohamedrejeb.calf/calf-ui)](https://search.maven.org/search?q=g:%22com.mohamedrejeb.calf%22%20AND%20a:%calf-ui%22)
@@ -158,7 +158,7 @@ All artifacts are published under `com.mohamedrejeb.calf` with the same version:
 | 1.9.20         | 1.5.10          | 0.2.0        |
 | 1.9.0          | 1.5.0           | 0.1.1        |
 
-> **Android:** Calf 0.14.0+ is built on Compose Multiplatform 1.12, whose Android artifacts require `compileSdk = 37` (Android Gradle Plugin 9.4 is the first release that supports it). Calf's Android `minSdk` stays 23.
+> **Android:** Calf 1.0.0+ is built on Compose Multiplatform 1.13, which raises Android to `minSdk = 24` and needs `compileSdk` 37.1 (`compileSdk { version = release(37) { minorApiLevel = 1 } }`). Calf 0.14.x is built on Compose Multiplatform 1.12: `compileSdk = 37`, `minSdk = 23`.
 
 > **iOS:** Calf sets no deployment target of its own; your Kotlin framework's `osVersionMin` applies (Kotlin 2.4's default is iOS 15, which is also the lowest target Xcode 27 accepts). iOS 26 components fall back to their Cupertino look on earlier versions, and the iPhone Duo values are read only on iOS 27.1 and later, with a "no fold" answer elsewhere.
 
