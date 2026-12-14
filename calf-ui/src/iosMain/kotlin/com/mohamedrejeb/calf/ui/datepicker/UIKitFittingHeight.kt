@@ -9,6 +9,7 @@ import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.cinterop.useContents
 import platform.CoreGraphics.CGRectMake
 import platform.CoreGraphics.CGSizeMake
+import platform.UIKit.UICalendarView
 import platform.UIKit.UILayoutPriorityFittingSizeLevel
 import platform.UIKit.UILayoutPriorityRequired
 import platform.UIKit.UIView
@@ -21,21 +22,32 @@ import kotlin.math.roundToInt
  * with its width spread the day rows apart on a wide screen (an iPad, an open iPhone Duo: 644pt
  * instead of 490pt).
  *
- * Without a bounded width the view gets its own preferred width.
+ * A view that has a widest layout ([contentWidthPoints]) gets no more than that and is centred in
+ * the width Compose gives. Without a bounded width the view gets its own preferred width.
  */
 internal fun Modifier.uikitFittingHeight(view: UIView): Modifier {
     val fitting = FittingHeightCache(view)
     return layout { measurable, constraints ->
-        val width = if (constraints.hasBoundedWidth)
+        val available = if (constraints.hasBoundedWidth)
             constraints.maxWidth
         else
             (view.preferredWidthPoints() * density).roundToInt().coerceAtLeast(constraints.minWidth)
+        val width = (view.contentWidthPoints(available / density) * density).roundToInt()
         val height = (fitting.heightPoints(width / density) * density).roundToInt()
             .coerceIn(constraints.minHeight, constraints.maxHeight)
         val placeable = measurable.measure(Constraints.fixed(width, height))
-        layout(width, height) { placeable.place(0, 0) }
+        layout(available, height) { placeable.place((available - width) / 2, 0) }
     }
 }
+
+/**
+ * The width to lay this view out at when [availablePoints] are on offer. A `UICalendarView` lays a
+ * month out no wider than its fitting width; in a wider frame it centres the month, and as its
+ * pages are not clipped, the edge columns of the months beside it show next to it. `UIDatePicker`
+ * keeps the calendar inside an inline picker at that width for the same reason.
+ */
+internal fun UIView.contentWidthPoints(availablePoints: Float): Float =
+    if (this is UICalendarView) minOf(availablePoints, preferredWidthPoints().toFloat()) else availablePoints
 
 /**
  * The fitting height of the last width asked for; UIKit's fitting pass is not free.

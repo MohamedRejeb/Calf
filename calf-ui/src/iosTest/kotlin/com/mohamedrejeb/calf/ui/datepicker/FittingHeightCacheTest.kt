@@ -7,11 +7,15 @@ import kotlinx.cinterop.useContents
 import platform.CoreGraphics.CGRectMake
 import platform.CoreGraphics.CGSizeMake
 import platform.UIKit.UICalendarView
+import platform.UIKit.UIDatePicker
+import platform.UIKit.UIDatePickerMode
+import platform.UIKit.UIDatePickerStyle
 import platform.UIKit.UILayoutPriorityFittingSizeLevel
 import platform.UIKit.UILayoutPriorityRequired
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotEquals
+import kotlin.test.assertTrue
 
 /**
  * Against real UIKit on the simulator. `UICalendarView` answers a fitting-size question from the
@@ -63,6 +67,26 @@ class FittingHeightCacheTest {
         assertEquals(calendar.rawFittingHeight(), widerHeight)
     }
 
+    @Test
+    fun `a calendar is laid out no wider than UIKit lays a month out`() {
+        val calendar = UICalendarView()
+        val month = calendar.sizeThatFits(CGSizeMake(Double.MAX_VALUE, Double.MAX_VALUE)).useContents { width }.toFloat()
+
+        assertTrue(month < WIDE_SCREEN_WIDTH, "UIKit no longer caps a month's width; drop the cap")
+        assertEquals(month, calendar.contentWidthPoints(WIDE_SCREEN_WIDTH))
+        assertEquals(NARROW_WIDTH, calendar.contentWidthPoints(NARROW_WIDTH))
+    }
+
+    @Test
+    fun `an inline date picker takes the width on offer and centres its own calendar`() {
+        val picker = UIDatePicker().apply {
+            datePickerMode = UIDatePickerMode.UIDatePickerModeDate
+            preferredDatePickerStyle = UIDatePickerStyle.UIDatePickerStyleInline
+        }
+
+        assertEquals(WIDE_SCREEN_WIDTH, picker.contentWidthPoints(WIDE_SCREEN_WIDTH))
+    }
+
     private fun UICalendarView.rawFittingHeight(): Double = systemLayoutSizeFittingSize(
         CGSizeMake(width, 0.0),
         withHorizontalFittingPriority = UILayoutPriorityRequired,
@@ -71,3 +95,5 @@ class FittingHeightCacheTest {
 }
 
 private const val WIDER_WIDTH = 511.0
+private const val WIDE_SCREEN_WIDTH = 800f
+private const val NARROW_WIDTH = 300f
