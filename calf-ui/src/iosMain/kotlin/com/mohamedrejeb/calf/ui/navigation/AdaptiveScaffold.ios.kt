@@ -158,6 +158,7 @@ private fun HostedScaffoldLayout(
         Scaffold(
             modifier = modifier
                 .onPlaced {
+                    if (!it.isAttached) return@onPlaced
                     boxOffsets = it.offsetsInRoot(density)
                     host.setSpan(scaffold, it.spanInRoot(density))
                 }

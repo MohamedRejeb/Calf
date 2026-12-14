@@ -178,7 +178,8 @@ internal fun IosBarPlaceholder(layout: () -> IosBarLayout) {
 
     Box(
         modifier = Modifier
-            .onPlaced { positionInRoot = it.positionInRoot() }
+            // A row a lazy list keeps but has detached is still placed, and has no position.
+            .onPlaced { if (it.isAttached) positionInRoot = it.positionInRoot() }
             .graphicsLayer {
                 val barLayout = layout()
                 translationX = barLayout.x.toPx() - positionInRoot.x
