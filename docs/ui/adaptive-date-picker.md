@@ -130,6 +130,8 @@ Pass a stable instance, such as an `object`, a data class or a remembered value,
 
 On every platform, a current selection that a new rule rejects is moved to the nearest selectable day. `isSelectableYear` has no effect on iOS.
 
+On iOS the calendars are sized by UIKit: the height a month needs, and no wider than UIKit lays a month out (about 375 to 390 pt). With more room than that, on a phone in landscape or on an iPad, the calendar is centred in the picker's width.
+
 ## Compact picker
 
 `AdaptiveCompactDatePicker` takes the same state as `AdaptiveDatePicker`, so the bounds and rules apply unchanged. It is the right choice for forms and for anything that should not take the full height of a calendar.
