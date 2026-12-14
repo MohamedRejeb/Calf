@@ -175,8 +175,8 @@ private fun HostedScaffoldLayout(
             contentWindowInsets =
                 if (host.isMeasured) contentWindowInsets.exclude(HostCoveredInsets) else contentWindowInsets,
         ) { scaffoldPadding ->
-            // Read here, where Scaffold composes the content after the bars: a bar this screen
-            // just published is already in the host's insets (see BarHost's onBarsChange).
+            // The host's insets follow the bars it shows: a bar this screen just published in its
+            // slot counts from the end of the main-thread turn (see BarHostContainer's onBarsChange).
             val hostInsets = host.contentInsetsOf(scaffold)
             val padding = scaffoldPadding.withNativeBarInsets(
                 insets = (hostInsets?.reaching(boxOffsets) ?: IosBarEdgeInsets.Zero)

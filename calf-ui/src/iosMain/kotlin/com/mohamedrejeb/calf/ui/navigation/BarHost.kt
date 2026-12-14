@@ -22,10 +22,10 @@ import platform.UIKit.UIViewController
  * @param contentViewController the one Compose view controller of the container. Only scaffolds
  *   composed in it take part; a sheet's or a calf-navigation entry's content has its own.
  * @param onBarsChange asks the container to apply the bars again. `immediate` when the owner or
- *   the shown bars changed: the container applies and measures right away, so a screen composing
- *   its content in the same layout pass already gets the insets of its own bars. Anything else,
- *   the owner's column included (it moves on every frame of a pane's slide), is applied once per
- *   main-thread turn.
+ *   the shown bars changed: the container applies and measures right away where it can, so what
+ *   Compose lays out next already gets the insets of the new bars. Anything else, the owner's
+ *   column included (it moves on every frame of a pane's slide), is applied once per main-thread
+ *   turn.
  */
 internal class BarHost(
     val contentViewController: UIViewController,

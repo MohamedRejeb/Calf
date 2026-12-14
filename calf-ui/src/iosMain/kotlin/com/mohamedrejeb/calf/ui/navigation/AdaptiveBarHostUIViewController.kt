@@ -5,6 +5,7 @@ package com.mohamedrejeb.calf.ui.navigation
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.ComposeUIViewController
@@ -169,13 +170,20 @@ internal class BarHostContainer(
     }
 
     /**
-     * A change the containers must show now is applied right away: an entering screen publishes its
-     * bars while Compose lays it out, and its content, composed next in the same pass, then gets
-     * the insets of those bars on its first frame instead of the previous screen's. Everything is
-     * applied again at the end of the main-thread turn, which also ends the generation.
+     * A change the containers must show now is applied right away, so what Compose lays out next
+     * already gets the insets of the new bars. Everything is applied again at the end of the
+     * main-thread turn, which also ends the generation.
+     *
+     * Not from inside a snapshot, where Compose is measuring or placing: applying lays the
+     * containers out, the Compose view with them, and since Compose Multiplatform 1.13 that view
+     * measures in `layoutSubviews` and throws when it already is measuring. Bars in a scaffold's
+     * slots are composed there, so they wait for the end of the turn.
      */
     private fun onBarsChange(immediate: Boolean) {
-        if (immediate && hasAppliedBars) applyNow()
+        // shortcut: a screen whose bars take another room than the previous screen's is laid out
+        // once with the previous insets (the first frame of its transition); remember the insets
+        // per arrangement of bars and start from those if that frame ever shows.
+        if (immediate && hasAppliedBars && !Snapshot.isInSnapshot) applyNow()
         scheduleApply()
     }
 
