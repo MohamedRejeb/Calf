@@ -20,7 +20,7 @@ class IsSameControllerTest {
         val tabBar = UITabBarController()
         tabBar.setViewControllers(listOf(split), animated = false)
 
-        val fromUiKit = tabBar.viewControllers!!.first() as UIViewController
+        val fromUiKit = requireNotNull(tabBar.viewControllers).first() as UIViewController
 
         assertTrue(isSameController(ours = split, fromUiKit = fromUiKit))
     }
