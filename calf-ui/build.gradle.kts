@@ -7,6 +7,11 @@ kotlin {
     // commonTest runs in the browser, which needs the Skiko runtime bundled by webpack.
     withBrowserTestBundling()
 
+    // Calf modules share iOS helpers marked @InternalCalfApi; opt in module-wide.
+    sourceSets.all {
+        languageSettings.optIn("com.mohamedrejeb.calf.core.InternalCalfApi")
+    }
+
     sourceSets.commonMain.dependencies {
         implementation(projects.calfCore)
         implementation(libs.compose.foundation)
@@ -21,6 +26,10 @@ kotlin {
     sourceSets.desktopTest.dependencies {
         implementation(libs.compose.ui.test)
         implementation(compose.desktop.currentOs)
+    }
+
+    sourceSets.iosTest.dependencies {
+        implementation(libs.compose.ui.test)
     }
 
     sourceSets.androidMain.dependencies {
