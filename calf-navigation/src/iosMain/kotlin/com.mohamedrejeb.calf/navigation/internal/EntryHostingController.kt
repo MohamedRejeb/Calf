@@ -24,6 +24,7 @@ import androidx.navigation3.runtime.NavKey
 import androidx.savedstate.compose.LocalSavedStateRegistryOwner
 import com.mohamedrejeb.calf.navigation.AdaptivePaneRole
 import com.mohamedrejeb.calf.navigation.ExperimentalCalfNavigationApi
+import com.mohamedrejeb.calf.ui.ForwardedCompositionLocals
 import com.mohamedrejeb.calf.ui.navigation.LargeTitleScrollMirror
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.cinterop.useContents
@@ -148,7 +149,7 @@ internal class EntryHostingController(
             // AdaptiveTabDisplay, a WebView, …) attaches to the parent surface,
             // whose Compose layer has no node for it, and never gets touches.
             val surfaceLocals = currentCompositionLocalContext
-            CompositionLocalProvider(parentLocals.value) {
+            ForwardedCompositionLocals(parentLocals.value) {
                 CompositionLocalProvider(surfaceLocals) {
                     CompositionLocalProvider(
                         LocalLifecycleOwner provides entryScope,

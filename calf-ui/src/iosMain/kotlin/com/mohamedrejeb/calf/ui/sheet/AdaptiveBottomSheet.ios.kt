@@ -25,6 +25,7 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.uikit.LocalUIViewController
 import androidx.compose.ui.unit.Dp
+import com.mohamedrejeb.calf.ui.ForwardedCompositionLocals
 import com.mohamedrejeb.calf.ui.navigation.IosBarEdgeInsets
 import com.mohamedrejeb.calf.ui.utils.surfaceColorAtElevation
 
@@ -96,7 +97,7 @@ actual fun AdaptiveBottomSheet(
             content = {
                 val sheetCompositionLocalContext = currentCompositionLocalContext
 
-                CompositionLocalProvider(compositionLocalContext.value) {
+                ForwardedCompositionLocals(compositionLocalContext.value) {
                     CompositionLocalProvider(sheetCompositionLocalContext) {
                         // The surface fills the whole sheet, not just the content's height, so the
                         // sheet is one colour from the grabber to the bottom edge whatever the detent.
