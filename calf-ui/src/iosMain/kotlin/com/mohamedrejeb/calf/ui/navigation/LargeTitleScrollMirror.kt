@@ -17,6 +17,7 @@ import platform.UIKit.UIView
 import platform.UIKit.UIViewAutoresizingFlexibleHeight
 import platform.UIKit.UIViewAutoresizingFlexibleWidth
 import platform.UIKit.UIViewController
+import platform.UIKit.navigationController
 import kotlin.math.abs
 
 /**
@@ -163,9 +164,18 @@ public class LargeTitleScrollMirror(
         }
     }
 
-    /** Top inset for the content: stable while the large title collapses. See [NavBarInsetCalibration]. */
+    /**
+     * Top inset for the content: stable while the large title collapses, see [NavBarInsetCalibration].
+     *
+     * Without a navigation bar there is no title to keep expanded and the inset is the system's
+     * own, so it is followed live. Calibrated, an inset UIKit reports only for a moment (the top of
+     * the screen while an iPhone Duo unfolds) stayed as padding until a bar was shown.
+     */
     public fun contentTopInset(liveTopInset: Double): Double =
-        calibration.contentTopInset(liveTopInset)
+        if (isBarShown) calibration.contentTopInset(liveTopInset) else liveTopInset
+
+    private val isBarShown: Boolean
+        get() = registeredIn?.navigationController?.navigationBarHidden == false
 
     private fun applyScrollOffset() {
         if (scrollView.superview == null) return
