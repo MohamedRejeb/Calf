@@ -20,7 +20,7 @@ jetbrains-savedstate = "1.4.0"
 material3-adaptive = "1.4.0-alpha01"
 androidx-window = "1.5.1"
 
-calf = "0.14.0"
+calf = "1.0.0"
 
 # CMP 1.13 raised Android to minSdk 24 and needs compileSdk 37.1.
 android-minSdk = "24"
