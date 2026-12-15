@@ -19,7 +19,7 @@ Write your UI once in Compose Multiplatform. Calf gives it the native look and f
 
 <!-- MEDIA: iPhone Duo closed → open: the sample's home becomes list + detail, the bars move into the vertical strip -->
 
-Calf stands for **C**ompose **A**daptive **L**ook & **F**eel. Try the [web demo](https://calf-library.netlify.app/) or read the [documentation](https://mohamedrejeb.github.io/Calf/).
+Calf stands for **C**ompose **A**daptive **L**ook & **F**eel. Read the [documentation](https://mohamedrejeb.github.io/Calf/).
 
 ## Why Calf
 
@@ -136,7 +136,7 @@ AdaptiveButton(onClick = { picker.launch() }) { Text("Pick a photo") }
 | **calf-cupertino-icons** | 1300+ SF Symbols style icons | Android, iOS, Desktop, Web (JS, Wasm) |
 | **calf-core** | Shared types used by the other modules | Android, iOS, Desktop, Web (JS, Wasm) |
 
-All artifacts are published under `com.mohamedrejeb.calf` with the same version: [![Maven Central](https://img.shields.io/maven-central/v/com.mohamedrejeb.calf/calf-ui)](https://search.maven.org/search?q=g:%22com.mohamedrejeb.calf%22). Maps, geolocation and a media player are in progress.
+All artifacts are published under `com.mohamedrejeb.calf` with the same version: [![Maven Central](https://img.shields.io/maven-central/v/com.mohamedrejeb.calf/calf-ui)](https://search.maven.org/search?q=g:%22com.mohamedrejeb.calf%22).
 
 ## Compatibility
 
