@@ -33,7 +33,7 @@ Calf stands for **C**ompose **A**daptive **L**ook & **F**eel. Try the [web demo]
 
 ```kotlin
 // build.gradle.kts (commonMain)
-implementation("com.mohamedrejeb.calf:calf-ui:0.14.0")
+implementation("com.mohamedrejeb.calf:calf-ui:1.0.0")
 ```
 
 ```kotlin
@@ -142,6 +142,7 @@ All artifacts are published under `com.mohamedrejeb.calf` with the same version:
 
 | Kotlin version | Compose version | Calf version |
 |----------------|-----------------|--------------|
+| 2.5.0         | 1.13.0          | 1.0.0       |
 | 2.4.20         | 1.12.0          | 0.14.0       |
 | 2.4.10         | 1.11.1          | 0.13.0       |
 | 2.3.20         | 1.10.3          | 0.12.0       |
