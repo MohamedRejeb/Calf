@@ -5,10 +5,10 @@ appId: ${APP_ID}
 - waitForAnimationToEnd
 - scrollUntilVisible:
     element:
-      text: "UISwitch on iOS, Material 3 elsewhere"
+      text: "Cupertino or Liquid Glass on iOS, Material 3 elsewhere"
     direction: DOWN
 - waitForAnimationToEnd
 - waitForAnimationToEnd
-- tapOn: "UISwitch on iOS, Material 3 elsewhere"
+- tapOn: "Cupertino or Liquid Glass on iOS, Material 3 elsewhere"
 - waitForAnimationToEnd
 - takeScreenshot: AdaptiveSwitch

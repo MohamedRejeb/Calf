@@ -84,7 +84,7 @@ fun CodePill(
 }
 
 /**
- * `iOS | UISwitch`: the platform the sample runs on, and what draws the demo there. Two joined
+ * `iOS | UIDatePicker`: the platform the sample runs on, and what draws the demo there. Two joined
  * segments, the platform on the brand colour and the implementation on its container.
  */
 @Composable

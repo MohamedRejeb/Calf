@@ -43,7 +43,7 @@ AdaptiveSwitch(checked = enabled, onCheckedChange = { enabled = it })
 AdaptiveButton(onClick = { save() }) { Text("Save") }
 ```
 
-That is a Material 3 switch and button on Android, Desktop and Web, a `UISwitch` and a `UIButton` on iOS, and a Liquid Glass button on iOS 26. See [Installation](https://mohamedrejeb.github.io/Calf/installation/) for the full list of artifacts and the Kotlin / Compose compatibility table.
+That is a Material 3 switch and button on Android, Desktop and Web, a Cupertino switch and button on iOS, and a Liquid Glass switch and button on iOS 26. See [Installation](https://mohamedrejeb.github.io/Calf/installation/) for the full list of artifacts and the Kotlin / Compose compatibility table.
 
 ## Components
 

@@ -93,7 +93,7 @@ enum class Screen(
     ),
     Switch(
         title = "Switch",
-        description = "UISwitch on iOS, Material 3 elsewhere",
+        description = "Cupertino or Liquid Glass on iOS, Material 3 elsewhere",
         icon = Icons.Outlined.ToggleOn,
         category = ScreenCategory.Components,
         api = "AdaptiveSwitch",
