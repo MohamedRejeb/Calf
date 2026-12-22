@@ -1,5 +1,7 @@
 # iPhone Duo
 
+![Ready for iPhone Duo: the sample's mail screen on an open Duo, with the UISplitViewController list column and the UITabBarController bar on the side lifted off the Compose content](images/Hero-iphone-duo.webp)
+
 iPhone Duo is Apple's folding iPhone: a cover display of iPhone size, and an inner display of iPad-mini size with
 a fold down the middle. iOS 27.1 adds system behaviour for it, and Calf passes that behaviour on to a Compose
 Multiplatform app without platform code. This page gathers what Calf does on the Duo and where each part is

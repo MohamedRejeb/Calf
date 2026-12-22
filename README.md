@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/images/logo.svg" width="128" alt="Calf logo: a switch with squared Material corners on the left and round iOS corners on the right" /></p>
+<p align="center"><img src="docs/images/Hero.webp" alt="Calf: Compose code, real iOS UI, Material 3 everywhere else. A Compose screen on an iPhone comes apart into its native parts: UINavigationBar, UICalendarView and UITabBar" /></p>
 
 # Calf - Compose Adaptive Look & Feel
 
