@@ -68,11 +68,11 @@ and shared elements in Compose; the bar host moves one set of Calf bars into the
 ## The sample
 
 The sample app ([`sample/`](https://github.com/MohamedRejeb/Calf/tree/main/sample)) is itself a list-detail
-app, so its home becomes two columns on an open Duo. Its Foldable screen draws the posture, the fold, the
-camera area and the panes live; the Adaptive Navigation demo's Mail tab shows the split view and the strip;
+app, so its home becomes two columns on an open Duo. Its Foldable screen is a player that lives around the
+fold and draws the fold, the panes and the covered areas on request; the Adaptive Navigation demo's Mail tab shows the split view and the strip;
 the "Bar items and overflow" screen shows eight items of mixed kinds and priorities; and the switch at the top
 of the home screen runs the same screens on plain Navigation 3 with the bar host.
 
 | Book | Open |
 | --- | --- |
-| ![The sample's Foldable screen on an iPhone Duo in Book pose: the fold across the screen, posture above it, details below](images/Foldable-duo-book.png) | ![The sample's Foldable screen on an open iPhone Duo: posture, fold and the two panes drawn live](images/Foldable-duo-open.png) |
+| ![The sample's Foldable screen on a half-open iPhone Duo: the player on one side of the fold, its tracks on the other, and a cover that bends with the hinge](images/Foldable-duo-book.png) | ![The sample's Foldable screen on an open iPhone Duo: the player and its tracks side by side](images/Foldable-duo-open.png) |

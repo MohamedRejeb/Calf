@@ -91,7 +91,7 @@ Keeping plain Navigation 3 for shared elements and custom transitions? The [bar 
 
 | Book | Open |
 | --- | --- |
-| ![The sample's Foldable screen on an iPhone Duo in Book pose: the fold across the screen, posture above it, details below](docs/images/Foldable-duo-book.png) | ![The sample's Foldable screen on an open iPhone Duo: posture, fold and the two panes drawn live](docs/images/Foldable-duo-open.png) |
+| ![The sample's Foldable screen on a half-open iPhone Duo: the player on one side of the fold, its tracks on the other, and a cover that bends with the hinge](docs/images/Foldable-duo-book.png) | ![The sample's Foldable screen on an open iPhone Duo: the player and its tracks side by side](docs/images/Foldable-duo-open.png) |
 
 Read [Foldable](https://mohamedrejeb.github.io/Calf/foldable/) for the API and the list-detail strategies.
 
