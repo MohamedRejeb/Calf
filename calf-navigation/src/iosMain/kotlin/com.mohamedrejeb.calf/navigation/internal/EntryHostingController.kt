@@ -10,10 +10,13 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.CompositionLocalContext
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ExperimentalComposeApi
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.currentCompositionLocalContext
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.uikit.OnFocusBehavior
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.ComposeUIViewController
@@ -26,6 +29,8 @@ import com.mohamedrejeb.calf.navigation.AdaptivePaneRole
 import com.mohamedrejeb.calf.navigation.ExperimentalCalfNavigationApi
 import com.mohamedrejeb.calf.ui.ForwardedCompositionLocals
 import com.mohamedrejeb.calf.ui.navigation.LargeTitleScrollMirror
+import com.mohamedrejeb.calf.ui.utils.isIOS26OrAbove
+import com.mohamedrejeb.calf.ui.utils.toUIColor
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.cinterop.useContents
 import platform.UIKit.UINavigationController
@@ -115,6 +120,14 @@ internal class EntryHostingController(
     private val contentAttached = mutableStateOf(false)
 
     /**
+     * Counts the finished appearances, read by the content's semantics. Compose keeps accessibility
+     * frames in window coordinates and does not notice its view moving: frames computed while a back
+     * swipe was still sliding this screen in stayed off by that much, for VoiceOver and UI tests.
+     * A change here makes it compute them again where the screen came to rest.
+     */
+    private val appearances = mutableIntStateOf(0)
+
+    /**
      * Mirrors the Compose content's scroll into an invisible scroll view registered as this
      * controller's content scroll view: UIKit collapses the large title and switches the bar's
      * scroll-edge appearance from *its* offset. See [LargeTitleScrollMirror].
@@ -161,7 +174,10 @@ internal class EntryHostingController(
                         // The theme's background under the content, and in its place during the
                         // turn an animated push runs before the content attaches: the surface
                         // would otherwise show the system background sliding in.
-                        Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+                        val background = MaterialTheme.colorScheme.background
+                        // What iOS 26 fades the content under the bar into.
+                        if (isIOS26OrAbove()) SideEffect { view.backgroundColor = background.toUIColor() }
+                        Box(Modifier.fillMaxSize().background(background).semantics { appearances.intValue }) {
                             if (contentAttached.value) {
                                 entryState.value.Content()
                             }
@@ -180,6 +196,13 @@ internal class EntryHostingController(
         composeChild.didMoveToParentViewController(this)
         // After the Compose view: the mirror must stay above it (see LargeTitleScrollMirror).
         scrollMirror.install(this)
+        fadeContentUnderBar()
+    }
+
+    /** The content of an entry that never shows a bar stays out of the mirror: see its `holdContent`. */
+    private fun fadeContentUnderBar() {
+        val composeChild = childViewControllers.firstOrNull() as? UIViewController ?: return
+        if (metadata.barShown) scrollMirror.holdContent(composeChild.view)
     }
 
     override fun viewWillAppear(animated: Boolean) {
@@ -268,6 +291,7 @@ internal class EntryHostingController(
         itemBindings = updateEntryMetadataOnItem(navigationItem, previous, next, itemBindings, density)
         hidesBottomBarWhenPushed = !next.tabBarShown
         if (next.largeTitle != previous.largeTitle) scrollMirror.recalibrate()
+        fadeContentUnderBar()
         val nav = navigationController ?: return
         val isTopOnScreen = nav.topViewController === this && isViewLoaded() && view.window != null
         if (!isTopOnScreen) return
@@ -279,6 +303,7 @@ internal class EntryHostingController(
 
     override fun viewDidAppear(animated: Boolean) {
         super.viewDidAppear(animated)
+        appearances.intValue++
         entryScope.markStarted()
     }
 
