@@ -1,5 +1,7 @@
 # Adaptive UI
 
+![Liquid Glass, in Compose: AdaptiveSlider and AdaptiveSwitch lifted off the sample's Showcase screen on an iPhone](images/Hero-ui.webp)
+
 ## Installation
 
 [![Maven Central](https://img.shields.io/maven-central/v/com.mohamedrejeb.calf/calf-ui)](https://search.maven.org/search?q=g:%22com.mohamedrejeb.calf%22%20AND%20a:%22calf-ui%22)

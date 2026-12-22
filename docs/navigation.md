@@ -1,5 +1,7 @@
 # Adaptive Navigation
 
+![Real iOS navigation, in Compose: the sample's Home screen comes apart into a UINavigationController bar on top, the Compose screen in the middle and a UITabBarController bar in front](images/Hero-navigation.webp)
+
 !!! warning "Experimental"
     The `AdaptiveNavDisplay` and `AdaptiveTabDisplay` APIs are experimental (`@ExperimentalCalfNavigationApi`) and may change in a future release.
 

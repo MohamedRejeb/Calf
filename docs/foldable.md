@@ -1,5 +1,7 @@
 # Foldable
 
+![Two panes, clear of the fold: a half-open iPhone Duo with a list on the left half and the selected color on the right half](images/Hero-foldable.webp)
+
 `calf-foldable` tells your app what a foldable device is doing: how far it is opened, where the fold is,
 and how many panes fit around it. The same API works on Android foldables and on iPhone Duo. On top of
 that it exposes the iPhone Duo values that a Compose developer has no other way to reach.
