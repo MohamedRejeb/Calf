@@ -8,7 +8,9 @@ import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.platform.WindowInfo
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.IntSize
@@ -44,26 +46,40 @@ class FoldableScreenTest {
     )
 
     @Test
-    fun `half open with the fold across keeps the posture above the fold and the details below`() =
+    fun `half open with the fold across keeps the cover above the fold and the controls below`() =
         runComposeUiTest {
             setContent { Foldable(foldAcross(FoldPosture.HalfOpen)) }
             waitForIdle()
 
             onNodeWithText("Half open").assertIsDisplayed()
-            onNodeWithText("2 panes").assertIsDisplayed()
-            val postureBottom = onNodeWithText("Half open").fetchSemanticsNode().boundsInRoot.bottom
-            val detailsTop = onNodeWithText("Panes").fetchSemanticsNode().boundsInRoot.top
-            assertTrue(postureBottom <= FOLD_Y, "the posture ends at $postureBottom, below the fold")
-            assertTrue(detailsTop >= FOLD_Y, "the details start at $detailsTop, above the fold")
+            val titleBottom = onNodeWithText("$PLAYER_ARTIST · $PLAYER_ALBUM").fetchSemanticsNode().boundsInRoot.bottom
+            val controlsTop = onNodeWithContentDescription("Pause").fetchSemanticsNode().boundsInRoot.top
+            assertTrue(titleBottom <= FOLD_Y, "the track ends at $titleBottom, below the fold")
+            assertTrue(controlsTop >= FOLD_Y, "the controls start at $controlsTop, above the fold")
         }
 
     @Test
-    fun `without a fold everything is in one pane`() = runComposeUiTest {
+    fun `showing the layout swaps the tracks for the values below the fold`() = runComposeUiTest {
+        setContent { Foldable(foldAcross(FoldPosture.HalfOpen)) }
+        waitForIdle()
+        onNodeWithText("Cover Story").assertExists()
+
+        onNodeWithContentDescription("Show the layout").performClick()
+        waitForIdle()
+
+        onNodeWithText("Cover Story").assertDoesNotExist()
+        val panesTop = onNodeWithText("Panes").fetchSemanticsNode().boundsInRoot.top
+        assertTrue(panesTop >= FOLD_Y, "the values start at $panesTop, above the fold")
+    }
+
+    @Test
+    fun `without a fold the player and its tracks share one pane`() = runComposeUiTest {
         setContent { Foldable(FoldState()) }
         waitForIdle()
 
         onNodeWithText("No fold").assertIsDisplayed()
-        onNodeWithText("1 pane").assertIsDisplayed()
+        onNodeWithContentDescription("Pause").assertExists()
+        onNodeWithText("Cover Story").assertExists()
     }
 
     @Composable

@@ -1,19 +1,13 @@
 package com.mohamedrejeb.calf.sample.screens
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.Density
-import androidx.compose.ui.unit.dp
 import com.mohamedrejeb.calf.core.CalfIosOnlyApi
 import com.mohamedrejeb.calf.foldable.ExperimentalCalfFoldableApi
 import com.mohamedrejeb.calf.foldable.FoldPanes
@@ -21,14 +15,11 @@ import com.mohamedrejeb.calf.foldable.FoldRegion
 import com.mohamedrejeb.calf.foldable.FoldState
 import com.mohamedrejeb.calf.sample.components.CodeSnippet
 import com.mohamedrejeb.calf.sample.components.DemoCard
-import com.mohamedrejeb.calf.sample.components.DemoDivider
 import com.mohamedrejeb.calf.sample.components.DemoListCard
 import com.mohamedrejeb.calf.sample.components.DemoRow
 import com.mohamedrejeb.calf.sample.components.DemoSection
 import com.mohamedrejeb.calf.sample.components.ValueRow
 import com.mohamedrejeb.calf.ui.toggle.AdaptiveSwitch
-
-private val LegendSwatchSize = 16.dp
 
 private const val USAGE = """
 val foldState = rememberFoldState()
@@ -66,7 +57,7 @@ internal fun FoldableDetails(
             }
         }
     }
-    DemoSection(title = "Panes", footer = "From foldState.calculatePanes(windowSize). The dashed outlines are these rectangles.") {
+    DemoSection(title = "Panes", footer = "From foldState.calculatePanes(windowSize). The outlines are these rectangles without the unsafe edges.") {
         DemoCard {
             ValueRow(label = "count", value = panes.count.toString())
             ValueRow(label = "first", value = panes.first.describe(density))
@@ -74,7 +65,7 @@ internal fun FoldableDetails(
             ValueRow(label = "gap", value = panes.gap?.describe(density) ?: "none")
         }
     }
-    DemoSection(title = "Window", footer = "The hatched edges are WindowInsets.safeDrawing: status bar, home indicator, and on iPhone Duo the strip beside the fold.") {
+    DemoSection(title = "Window", footer = "The shaded edges are WindowInsets.safeDrawing: status bar, home indicator, and on iPhone Duo the strip beside the fold.") {
         DemoCard {
             ValueRow(label = "size", value = windowSizePx.describeSize(density))
             ValueRow(label = "unsafe edges", value = safeInsets.describe(density))
@@ -132,34 +123,6 @@ private fun DebugDump(foldState: FoldState) {
             color = MaterialTheme.colorScheme.onSurface,
         )
     }
-}
-
-/** What each colour of the drawing means. Sits under the posture, so it is read first. */
-@Composable
-internal fun LegendSection() {
-    val colors = geometryColors()
-    DemoSection(title = "Legend") {
-        DemoListCard {
-            LegendRow("Unsafe area", "Keep content out; it is inset for you here", colors.unsafe)
-            DemoDivider()
-            LegendRow("Pane", "One per side of the fold", colors.pane)
-            DemoDivider()
-            LegendRow("Fold", "Its margins shaded around it", colors.fold)
-            DemoDivider()
-            LegendRow("Camera and sensors", "iPhone Duo only", colors.camera)
-        }
-    }
-}
-
-@Composable
-private fun LegendRow(title: String, subtitle: String, color: Color) {
-    DemoRow(
-        title = title,
-        subtitle = subtitle,
-        leading = {
-            Box(Modifier.size(LegendSwatchSize).background(color, MaterialTheme.shapes.extraSmall))
-        },
-    )
 }
 
 private fun Float.toDpText(density: Density): String = with(density) { toDp().value.toInt().toString() }
