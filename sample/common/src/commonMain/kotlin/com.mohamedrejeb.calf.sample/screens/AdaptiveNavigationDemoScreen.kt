@@ -35,6 +35,8 @@ import com.mohamedrejeb.calf.navigation.adaptiveTab
 import com.mohamedrejeb.calf.navigation.rememberAdaptiveListDetailSettings
 import com.mohamedrejeb.calf.navigation.rememberAdaptiveNavBackStack
 import com.mohamedrejeb.calf.navigation.rememberAdaptiveTabState
+import com.mohamedrejeb.calf.sample.components.BarOverflowMenu
+import com.mohamedrejeb.calf.ui.dropdown.AdaptiveDropDownItem
 import com.mohamedrejeb.calf.ui.navigation.UIKitUIBarButtonItem
 import com.mohamedrejeb.calf.ui.navigation.UIKitUIBarButtonSystemItem
 import com.mohamedrejeb.calf.ui.uikit.UIKitImage
@@ -269,24 +271,50 @@ private fun navDemoHomeEntry(
             )
         }
 
-        is NavDemoDetail -> adaptiveNavEntry(
-            key = key,
-            title = { Text(navDemoPlace(key.itemId).name) },
-            navigationIcon = { NavDemoBackButton { tabs.backStack.removeLastOrNull() } },
-            iosTitle = navDemoPlace(key.itemId).name,
-            iosBackTitle = navDemoPlace(key.itemId).name,
-            tabBarShown = false,
-        ) { padding ->
-            NavDemoDetailContent(
-                itemId = key.itemId,
-                contentPadding = padding,
-                backStack = tabs.backStack,
-                onPopToRoot = { tabs.popToRoot() },
-            )
+        is NavDemoDetail -> {
+            val menuItems = navDemoPlaceMenu(key.itemId, tabs)
+            adaptiveNavEntry(
+                key = key,
+                title = { Text(navDemoPlace(key.itemId).name) },
+                navigationIcon = { NavDemoBackButton { tabs.backStack.removeLastOrNull() } },
+                actions = { BarOverflowMenu(items = menuItems) },
+                iosTitle = navDemoPlace(key.itemId).name,
+                iosBackTitle = navDemoPlace(key.itemId).name,
+                iosTrailingItems = listOf(
+                    UIKitUIBarButtonItem.withMenu(
+                        image = UIKitImage.SystemName("ellipsis"),
+                        menuItems = menuItems,
+                        label = "More options",
+                    ),
+                ),
+                tabBarShown = false,
+            ) { padding ->
+                NavDemoDetailContent(
+                    itemId = key.itemId,
+                    contentPadding = padding,
+                    backStack = tabs.backStack,
+                    onPopToRoot = { tabs.popToRoot() },
+                )
+            }
         }
 
         else -> null
     }
+
+/** The more menu of a place: pushes and pops from a native bar menu. */
+private fun navDemoPlaceMenu(itemId: Int, tabs: AdaptiveTabState<NavKey>): List<AdaptiveDropDownItem> =
+    listOf(
+        AdaptiveDropDownItem(
+            title = "Next: ${navDemoPlace(itemId + 1).name}",
+            iosIcon = UIKitImage.SystemName("arrow.right"),
+            onClick = { tabs.backStack.add(NavDemoDetail(itemId + 1)) },
+        ),
+        AdaptiveDropDownItem(
+            title = "Back to Home",
+            iosIcon = UIKitImage.SystemName("house"),
+            onClick = { tabs.popToRoot() },
+        ),
+    )
 
 /** The Explore tab and the screens it pushes: bar items, a cover without bars, a locked back swipe. */
 private fun navDemoExploreEntry(

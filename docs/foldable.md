@@ -10,7 +10,7 @@ that it exposes the iPhone Duo values that a Compose developer has no other way 
 
 | Book | Open |
 | --- | --- |
-| ![The sample's Foldable screen on an iPhone Duo in Book pose: the fold across the screen, posture above it, details below](images/Foldable-duo-book.png) | ![The sample's Foldable screen on an open iPhone Duo: posture, fold and the two panes drawn live](images/Foldable-duo-open.png) |
+| ![The sample's Foldable screen on a half-open iPhone Duo: the player on one side of the fold, its tracks on the other, and a cover that bends with the hinge](images/Foldable-duo-book.png) | ![The sample's Foldable screen on an open iPhone Duo: the player and its tracks side by side](images/Foldable-duo-open.png) |
 
 ## Installation
 
@@ -92,11 +92,11 @@ than `minPaneSize`. While the fold separates the content on iOS, the gap also in
 asks to keep clear around it. `calculateFoldPanes(...)` is the same logic as a pure function, if you want
 to feed it your own values.
 
-![The sample's Foldable screen on an open iPhone Duo: posture, fold and the two panes drawn live](images/Foldable-duo-open.png)
+![The sample's Foldable screen on an open iPhone Duo: the player and its tracks side by side](images/Foldable-duo-open.png)
 
 ### A tabletop layout from the raw values
 
-Everything Calf builds on top of the fold uses this same public API, so you are never locked in. The helper below picks out the tabletop pose: half open with the fold running across the window, content above the fold and controls below it. The sample's Foldable screen goes one step further and lays its content out in whatever panes `calculatePanes` returns, each inset by its own share of the safe area: the posture above the fold in tabletop, beside it in a book, one scrolling column without a fold. It also draws the fold, the unsafe edges and, on iPhone Duo, the camera area where they really are.
+Everything Calf builds on top of the fold uses this same public API, so you are never locked in. The helper below picks out the tabletop pose: half open with the fold running across the window, content above the fold and controls below it. The sample's Foldable screen goes one step further: it is a music player laid out in whatever panes `calculatePanes` returns, each inset by its own share of the safe area. The cover sits above the fold and the controls below it in tabletop, the player and its tracks sit side by side in a book, and a single screen gets one scrolling column. The cover bends with `iosHingeAngle`. Its layers button draws the panes, the fold, the unsafe edges and, on iPhone Duo, the areas the camera and sensors cover, where they really are.
 
 ```kotlin
 /** The two panes of a tabletop posture, `null` in every other pose (a half-open book, a flat device). */
@@ -132,7 +132,7 @@ fun Player() {
 
 The same helper keeps a Material `ModalBottomSheet` in the lower pane: give it `Modifier.padding(top = lowerPane.top.toDp())` (the sample's Bottom Sheet screen does this). Use a top padding rather than a height cap: the sheet computes its anchors from the space it is given, and a capped sheet would open half way up the pane.
 
-![The sample's Foldable screen on an iPhone Duo in Book pose: the fold across the screen, posture above it, details below](images/Foldable-duo-book.png)
+![The sample's Foldable screen on a half-open iPhone Duo: the player on one side of the fold, its tracks on the other, and a cover that bends with the hinge](images/Foldable-duo-book.png)
 
 ### Material3 Adaptive
 

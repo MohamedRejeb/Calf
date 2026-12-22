@@ -177,6 +177,7 @@ class SampleNavigationTest {
         when (screen) {
             Screen.AdaptiveNavigation -> "One stack per tab"
             Screen.NavigationBar, Screen.ScaffoldDemo -> "Home"
+            Screen.Foldable -> "Two Sides"
             else -> screen.title
         }
 

@@ -77,7 +77,7 @@ enum class Screen(
     ),
     Foldable(
         title = "Foldable",
-        description = "Posture, fold, camera area and panes, drawn live",
+        description = "A music player that lives around the fold",
         icon = Icons.Outlined.ImportContacts,
         category = ScreenCategory.StartHere,
         api = "rememberFoldState",
