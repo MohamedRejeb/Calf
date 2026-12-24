@@ -3,11 +3,15 @@
 package com.mohamedrejeb.calf.ui.navigation
 
 import com.mohamedrejeb.calf.core.InternalCalfApi
+import com.mohamedrejeb.calf.ui.utils.isIOSVersionAtLeast
 import kotlinx.cinterop.ExperimentalForeignApi
+import kotlinx.cinterop.readValue
 import kotlinx.cinterop.useContents
 import platform.CoreGraphics.CGRectMake
+import platform.CoreGraphics.CGRectZero
 import platform.UIKit.UIEdgeInsetsMake
 import platform.UIKit.UINavigationController
+import platform.UIKit.UIView
 import platform.UIKit.UIViewController
 import platform.UIKit.UIWindow
 import platform.UIKit.additionalSafeAreaInsets
@@ -51,6 +55,50 @@ class LargeTitleScrollMirrorTest {
         assertEquals(0.0, liveTopInset())
         assertEquals(0.0, mirror.contentTopInset(liveTopInset()))
     }
+
+    @Test
+    fun `the content stays in place with its safe area while the bar follows the scroll`() {
+        val contentView = UIView(frame = CGRectZero.readValue())
+        navigationController.navigationBar.prefersLargeTitles = true
+        content.view.addSubview(contentView)
+        contentView.setFrame(content.view.bounds)
+        mirror.install(content)
+        mirror.holdContent(contentView)
+
+        // iOS 26 needs the content inside the scroll view for its scroll-edge effect.
+        val container = if (isIOSVersionAtLeast(26)) mirror.scrollView else content.view
+        assertEquals<UIView?>(container, contentView.superview)
+
+        listOf(0f, 40f, 400f, 0f).forEach { scrolled ->
+            layOut(insetAbove = 0.0)
+            mirror.reportScrollOffset(scrolled)
+
+            assertEquals(content.view.screenFrame(), contentView.screenFrame(), "scrolled by $scrolled")
+            assertEquals(liveTopInset(), contentView.safeAreaInsets.useContents { top }, "scrolled by $scrolled")
+        }
+    }
+
+    @Test
+    fun `content taken in after a scroll stays in place`() {
+        val contentView = UIView(frame = CGRectZero.readValue())
+        navigationController.setNavigationBarHidden(true, animated = false)
+        content.view.addSubview(contentView)
+        contentView.setFrame(content.view.bounds)
+        mirror.install(content)
+        layOut(insetAbove = 0.0)
+        mirror.reportScrollOffset(400f)
+        assertEquals<UIView?>(content.view, contentView.superview)
+
+        navigationController.setNavigationBarHidden(false, animated = false)
+        mirror.holdContent(contentView)
+        layOut(insetAbove = 0.0)
+
+        assertEquals(content.view.screenFrame(), contentView.screenFrame())
+        assertEquals(liveTopInset(), contentView.safeAreaInsets.useContents { top })
+    }
+
+    private fun UIView.screenFrame(): List<Double> =
+        convertRect(bounds, toView = null).useContents { listOf(origin.x, origin.y, size.width, size.height) }
 }
 
 private const val MOMENTARY_INSET = 82.0

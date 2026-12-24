@@ -33,9 +33,10 @@ import kotlin.math.abs
  * parking the rest offset past that position (a bounce at the top, which UIKit renders fully
  * expanded) is what expands the bar on the very first layout, before the expanded inset is known.
  *
- * The scroll view must stay *above* the Compose view: iOS 26 renders the large title (and the
+ * The scroll view must never be *behind* the Compose view: iOS 26 renders the large title (and the
  * scroll-edge effect) inside the content scroll view's space, so a scroll view behind the Compose
- * surface would draw them out of sight.
+ * surface would draw them out of sight. It is either above that view, or, for the whole scroll-edge
+ * effect on iOS 26, around it: see [holdContent].
  *
  * @param density points to pixels, for the offsets reported by [reportScrollOffset].
  * @param onSafeAreaInsetsChange called when the scroll view's safe area changes outside a layout
@@ -47,7 +48,9 @@ public class LargeTitleScrollMirror(
     onSafeAreaInsetsChange: () -> Unit,
 ) {
     /** The mirrored scroll view. Content added to its superview goes below it. */
-    public val scrollView: UIScrollView = MirrorScrollView(onSafeAreaInsetsChange).apply {
+    public val scrollView: UIScrollView get() = mirrorScrollView
+
+    private val mirrorScrollView = MirrorScrollView(onSafeAreaInsetsChange).apply {
         // Transparent and touch-transparent: it only exists to be observed.
         userInteractionEnabled = false
         opaque = false
@@ -91,6 +94,22 @@ public class LargeTitleScrollMirror(
         }
         registeredIn = viewController
         registeredEdges = edges
+    }
+
+    /**
+     * Takes [content] (the Compose view, already in the installed controller's view) into the scroll
+     * view, so that iOS 26 fades what scrolls under the bar, as on a native screen. Its scroll-edge
+     * effect blurs what is under the bar and lays over it, almost opaque, what it finds *behind the
+     * scroll view's content*. With the content behind the scroll view that was the content itself,
+     * painted over its own blur and as readable as before. Inside, the content stays in place whatever
+     * the offset, and fades into the background of the controller's view, which the caller sets.
+     * Older systems have no such effect and keep the content where it is.
+     *
+     * Only for a controller that shows a bar. The items of a navigation controller nested in the
+     * content would otherwise lie under the camera in the side strip of an iPhone Duo.
+     */
+    public fun holdContent(content: UIView) {
+        if (isIOSVersionAtLeast(LIQUID_GLASS_MIN_IOS)) mirrorScrollView.hold(content)
     }
 
     /**
@@ -207,6 +226,8 @@ public class LargeTitleScrollMirror(
                 ),
             )
             scrollView.setContentOffset(CGPointMake(0.0, offsetY), animated = false)
+            // Not only in the next layout pass: until then the content's safe area would be off.
+            mirrorScrollView.keepContentInPlace()
             val applied = scrollView.contentOffset.useContents { y }
             if (abs(applied - offsetY) < OFFSET_EPSILON) return
         }
@@ -237,6 +258,30 @@ public class LargeTitleScrollMirror(
 private class MirrorScrollView(
     private val onSafeAreaInsetsChange: () -> Unit,
 ) : UIScrollView(frame = CGRectZero.readValue()) {
+    private var heldContent: UIView? = null
+
+    /** Takes [content] in, under everything UIKit adds. It gets the touches; this view never scrolls by one. */
+    fun hold(content: UIView) {
+        if (heldContent === content) return
+        heldContent = content
+        userInteractionEnabled = true
+        scrollEnabled = false
+        scrollsToTop = false
+        insertSubview(content, atIndex = 0)
+        keepContentInPlace()
+    }
+
+    /** The bounds move with the offset, so a frame equal to them does not move on screen. */
+    fun keepContentInPlace() {
+        heldContent?.setFrame(bounds)
+    }
+
+    /** Runs for every offset and size change, UIKit's own included. */
+    override fun layoutSubviews() {
+        super.layoutSubviews()
+        keepContentInPlace()
+    }
+
     override fun safeAreaInsetsDidChange() {
         super.safeAreaInsetsDidChange()
         onSafeAreaInsetsChange()
