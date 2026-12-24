@@ -18,10 +18,10 @@ fun Screen.nativeImplementation(platform: Platform, isLiquidGlass: Boolean): Str
             Platform.Android -> "Jetpack WindowManager"
             Platform.Desktop, Platform.Web -> "No fold on this platform"
         }
-        Screen.Button -> if (ios) iosStyle(isLiquidGlass, "UIButton") else "Material 3 Button"
-        Screen.Switch -> if (ios) "UISwitch" else "Material 3 Switch"
+        Screen.Button -> if (ios) iosStyle(isLiquidGlass, "Cupertino button") else "Material 3 Button"
+        Screen.Switch -> if (ios) iosStyle(isLiquidGlass, "Cupertino switch") else "Material 3 Switch"
         Screen.Slider -> if (ios) iosStyle(isLiquidGlass, "Cupertino slider") else "Material 3 Slider"
-        Screen.ProgressBar -> if (ios) "UIActivityIndicatorView" else "Material 3 CircularProgressIndicator"
+        Screen.ProgressBar -> if (ios) "Cupertino activity indicator" else "Material 3 CircularProgressIndicator"
         Screen.AdaptiveClickable -> if (ios) "iOS press-to-scale feedback" else "Material ripple"
         Screen.Toolbar -> if (ios) iosStyle(isLiquidGlass, "Cupertino toolbar") else "Material 3 Expressive toolbar"
         Screen.CupertinoIconsCatalog -> "SF Symbols style font, bundled"
